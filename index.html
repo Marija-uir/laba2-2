@@ -1,0 +1,1405 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mercedes-Benz | Сравнение автомобилей</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            background: #F5F7F2;
+            color: #2C4034;
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: auto;
+            padding: 20px;
+        }
+
+        /* Шапка сайта */
+
+        header {
+            background: #2E4D3C;
+            color: white;
+            text-align: center;
+            padding: 45px 20px;
+            border-radius: 15px;
+        }
+
+        header h1 {
+            font-size: 42px;
+            margin: 8px 0;
+        }
+
+        header p {
+            color: #E2EDE3;
+            font-size: 18px;
+        }
+
+        /* Навигация */
+
+        nav {
+            background: white;
+            text-align: center;
+            padding: 14px;
+            margin: 18px 0 25px;
+            border-radius: 12px;
+            box-shadow: 0 2px 12px #DBE4DA;
+        }
+
+        nav a {
+            display: inline-block;
+            padding: 9px 13px;
+            margin: 4px;
+            color: #365C46;
+            text-decoration: none;
+            border-radius: 7px;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            background: #E2EFE3;
+        }
+
+        /* Основные разделы */
+
+        section {
+            background: white;
+            padding: 28px;
+            margin-bottom: 25px;
+            border: 1px solid #DCE7DB;
+            border-radius: 14px;
+        }
+
+        h2 {
+            color: #365C46;
+            text-align: center;
+            margin-top: 0;
+            margin-bottom: 22px;
+        }
+
+        h3 {
+            color: #476B53;
+        }
+
+        .center {
+            text-align: center;
+        }
+
+        /* Текст истории по ширине */
+
+        .intro {
+            max-width: 900px;
+            margin: auto;
+            text-align: justify;
+        }
+
+        /* Каталог моделей */
+
+        .cards {
+            display: flex;
+            gap: 20px;
+        }
+
+        .card {
+            flex: 1;
+            min-width: 0;
+            padding: 18px;
+            background: #F1F7F0;
+            border: 1px solid #D9E7D8;
+            border-radius: 12px;
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 6px 15px #D7E4D8;
+        }
+
+        .card img {
+            width: 100%;
+            height: 175px;
+            object-fit: contain;
+        }
+
+        /* Первая фотография немного меньше */
+        .card:first-child img {
+            transform: scale(0.86);
+        }
+
+        .card a {
+            color: #365C46;
+            font-weight: bold;
+        }
+
+        /* Галерея автомобилей */
+
+        .gallery {
+            display: flex;
+            gap: 18px;
+            margin: 20px 0;
+        }
+
+        figure {
+            flex: 1;
+            min-width: 0;
+            margin: 0;
+            padding: 15px;
+            background: #F2F7F1;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        figure img {
+            width: 100%;
+            height: 245px;
+            object-fit: contain;
+            border-radius: 8px;
+        }
+
+        figcaption {
+            color: #627869;
+            margin-top: 12px;
+            font-size: 14px;
+        }
+
+        /* Интересные факты */
+
+        aside {
+            background: #E7F1E7;
+            border-left: 4px solid #6F9578;
+            padding: 15px 20px;
+            border-radius: 7px;
+            margin: 20px 0;
+        }
+
+        /* Цитата */
+
+        blockquote {
+            background: #F0F5EF;
+            border-left: 4px solid #95B29A;
+            padding: 15px 20px;
+            margin: 20px 0;
+            font-style: italic;
+        }
+
+        cite {
+            color: #64796A;
+            font-size: 14px;
+        }
+
+        /* Дополнительные характеристики */
+
+        details {
+            background: #F5F9F4;
+            border: 1px solid #DCE7DA;
+            padding: 14px 18px;
+            margin: 12px 0;
+            border-radius: 8px;
+        }
+
+        summary {
+            cursor: pointer;
+            font-weight: bold;
+            color: #365C46;
+        }
+
+        details[open] {
+            background: #EBF4E9;
+        }
+
+        /* Рейтинг безопасности */
+
+        .rating {
+            text-align: center;
+            background: #F1F6F0;
+            border: 1px solid #DCE7DA;
+            border-radius: 12px;
+            padding: 22px;
+            margin: 25px 0;
+        }
+
+        .rating h3 {
+            margin-top: 0;
+        }
+
+        .rating .stars {
+            color: #64896C;
+            font-size: 29px;
+            letter-spacing: 5px;
+            margin: 8px 0;
+        }
+
+        .rating progress {
+            width: 75%;
+            height: 20px;
+            accent-color: #64896C;
+        }
+
+        .rating small {
+            color: #66796A;
+        }
+
+        /* Таблицы */
+
+        .table-wrap {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+        }
+
+        caption {
+            color: #365C46;
+            font-weight: bold;
+            font-size: 19px;
+            padding: 15px;
+        }
+
+        th, td {
+            border: 1px solid #D7E3D5;
+            padding: 13px;
+            text-align: center;
+            vertical-align: middle;
+        }
+
+        thead {
+            background: #385B46;
+            color: white;
+        }
+
+        tbody tr:nth-child(even) {
+            background: #F0F6EF;
+        }
+
+        tbody tr:hover {
+            background: #E6F0E4;
+        }
+
+        tbody th {
+            text-align: left;
+        }
+
+        tfoot {
+            background: #E0EBDF;
+        }
+
+        mark {
+            background: #D0E7C9;
+            color: #284C35;
+            padding: 2px 5px;
+            border-radius: 4px;
+        }
+
+        .mini-table {
+            max-width: 800px;
+            margin: auto;
+        }
+
+        /* Рецензия */
+
+        .review {
+            background: #F2F7F1;
+            border-radius: 10px;
+            padding: 18px;
+            margin: 15px 0;
+            border-left: 4px solid #83A68A;
+        }
+
+        .review h3 {
+            margin-top: 0;
+        }
+
+        .recommendation {
+            background: #E5F0E4;
+            padding: 18px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+
+        /* Кнопка возврата */
+
+        .back-top {
+            display: inline-block;
+            padding: 11px 20px;
+            background: #365C46;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+        }
+
+        .back-top:hover {
+            background: #527760;
+        }
+
+        /* Компактный низ страницы */
+        #sources {
+            margin-bottom: 8px;
+            padding-bottom: 14px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 0 0 8px;
+            margin: 0;
+            color: #65796B;
+        }
+
+        footer p {
+            margin: 7px 0 0;
+        }
+
+        footer hr {
+            margin: 0;
+        }
+
+        /* Адаптация под небольшие экраны */
+
+        @media (max-width: 750px) {
+            .cards, .gallery {
+                flex-direction: column;
+            }
+
+            section {
+                padding: 17px;
+            }
+
+            header h1 {
+                font-size: 30px;
+            }
+
+            table {
+                min-width: 750px;
+            }
+        }
+    </style>
+
+</head>
+
+<body id="top">
+
+<div class="container">
+
+    <!-- Шапка -->
+
+    <header>
+        <h1>Mercedes-Benz</h1>
+
+        <p>
+            Сравнение трёх автомобилей
+        </p>
+    </header>
+
+    <!-- Навигация -->
+
+    <nav>
+        <a href="#history">История марки</a>
+        <a href="#catalog">Модели</a>
+        <a href="#c250">C-Класс</a>
+        <a href="#e200">E-Класс</a>
+        <a href="#glc300">GLC</a>
+        <a href="#comparison">Характеристики</a>
+        <a href="#mini">Эксплуатация</a>
+        <a href="#review">Рецензия</a>
+        <a href="#sources">Источники</a>
+    </nav>
+
+    <main>
+
+        <!-- История Mercedes-Benz -->
+
+        <section id="history">
+
+            <h2>История Mercedes-Benz</h2>
+
+            <div class="intro">
+
+                <p>
+                    <strong>Mercedes-Benz</strong> — немецкая автомобильная марка,
+                    известная во всём мире благодаря премиальным автомобилям,
+                    современным технологиям и высокому уровню комфорта.
+                </p>
+
+                <p>
+                    История бренда началась в конце XIX века.
+                    В <time datetime="1886">1886 году</time> немецкий инженер
+                    Карл Бенц запатентовал один из первых автомобилей
+                    с бензиновым двигателем. Позднее он развивал производство
+                    в компании Benz &amp; Cie. В это же время другой инженер,
+                    Готлиб Даймлер, занимался разработкой двигателей
+                    и автомобилей. Основанная им компания называлась
+                    Daimler-Motoren-Gesellschaft.
+                </p>
+
+                <p>
+                    Важную роль в истории марки сыграл предприниматель
+                    Эмиль Еллинек. Он продавал автомобили компании Даймлера
+                    и помогал их продвигать. Именно он предложил использовать
+                    имя своей дочери Мерседес, которое впоследствии
+                    стало торговой маркой автомобилей.
+                </p>
+
+                <p>
+                    В <time datetime="1926">1926 году</time> компании Бенца
+                    и Даймлера объединились. Так появилась марка
+                    <strong>Mercedes-Benz</strong>, название которой
+                    соединило имя Мерседес и фамилию Карла Бенца.
+                </p>
+
+                <p>
+                    Сегодня Mercedes-Benz выпускает седаны, кроссоверы,
+                    внедорожники и электрические автомобили,
+                    продолжая развивать технологии безопасности и комфорта.
+                </p>
+
+                <aside>
+                    <strong>Интересный факт:</strong>
+                    знаменитая трёхлучевая звезда
+                    Mercedes-Benz символизирует
+                    использование двигателей
+                    на земле, на воде и в воздухе.
+                </aside>
+
+                <blockquote>
+                    <p>
+                        «Лучшее или ничего».
+                    </p>
+
+                    <cite>
+                        Девиз Mercedes-Benz
+                    </cite>
+                </blockquote>
+
+                <p class="center">
+                    Для сравнения выбраны
+                    три автомобиля:
+                    <b>C 250</b>,
+                    <b>E 200</b>
+                    и <b>GLC 300 4MATIC</b>.
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- Каталог моделей -->
+
+        <section id="catalog">
+
+            <h2>Каталог моделей</h2>
+
+            <p class="center">
+                Три автомобиля с разными
+                особенностями и назначением.
+            </p>
+
+            <div class="cards">
+
+                <div class="card">
+
+                    <img src="Mercedes_C250_Exterior_1.png"
+                         alt="Mercedes-Benz C 250"
+                         title="Mercedes-Benz C 250">
+
+                    <h3>Mercedes-Benz C 250</h3>
+
+                    <p>
+                        <em>Компактный премиальный седан</em>
+                    </p>
+
+                    <p>
+                        Комфортный и динамичный
+                        автомобиль для ежедневных поездок.
+                    </p>
+
+                    <a href="#c250">
+                        Подробнее →
+                    </a>
+
+                </div>
+
+                <div class="card">
+
+                    <img src="Mercedes_E200_Exterior_1.png"
+                         alt="Mercedes-Benz E 200"
+                         title="Mercedes-Benz E 200">
+
+                    <h3>Mercedes-Benz E 200</h3>
+
+                    <p>
+                        <em>Седан бизнес-класса</em>
+                    </p>
+
+                    <p>
+                        Просторный автомобиль
+                        с повышенным уровнем комфорта.
+                    </p>
+
+                    <a href="#e200">
+                        Подробнее →
+                    </a>
+
+                </div>
+
+                <div class="card">
+
+                    <img src="Mercedes_GLC300_Exterior_1.png"
+                         alt="Mercedes-Benz GLC 300"
+                         title="Mercedes-Benz GLC 300">
+
+                    <h3>Mercedes-Benz GLC 300</h3>
+
+                    <p>
+                        <em>Премиальный кроссовер</em>
+                    </p>
+
+                    <p>
+                        Практичный автомобиль
+                        для города и путешествий.
+                    </p>
+
+                    <a href="#glc300">
+                        Подробнее →
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Mercedes-Benz C 250 -->
+
+        <section id="c250">
+
+            <h2>Mercedes-Benz C 250 W205</h2>
+
+            <div class="gallery">
+                <figure>
+                    <img src="Mercedes_C250_Exterior_2.png"
+                         alt="Mercedes-Benz C 250, внешний вид"
+                         title="Mercedes-Benz C 250">
+                    <figcaption>
+                        Внешний вид Mercedes-Benz C 250
+                    </figcaption>
+                </figure>
+
+                <figure>
+
+                    <img src="Mercedes_C250_Interior.webp"
+                         alt="Салон Mercedes-Benz C 250"
+                         title="Салон Mercedes-Benz C 250">
+
+                    <figcaption>
+                        Салон Mercedes-Benz C 250
+                    </figcaption>
+
+                </figure>
+
+            </div>
+
+            <p>
+                <b>Mercedes-Benz C 250 W205</b> —
+                премиальный седан,
+                выпускавшийся в рассматриваемой
+                версии в середине 2010-х годов.
+                Автомобиль сочетает
+                спортивную динамику,
+                современный дизайн
+                и комфорт.
+            </p>
+
+            <ul>
+                <li><b>Страна бренда:</b> Германия.</li>
+                <li><b>Производитель:</b> Mercedes-Benz.</li>
+                <li><b>Поколение:</b> W205.</li>
+                <li><b>Тип кузова:</b> седан.</li>
+                <li><b>Двигатель:</b> бензиновый, 2,0 л.</li>
+            </ul>
+
+            <aside>
+                <strong>Интересный факт:</strong>
+                поколение W205 получило
+                более лёгкую конструкцию кузова
+                с широким использованием алюминия,
+                что позволило уменьшить массу
+                по сравнению с предшественником.
+            </aside>
+
+            <details>
+
+                <summary>
+                    Управляемость и особенности двигателя
+                </summary>
+
+                <p>
+                    C 250 оснащается бензиновым
+                    турбированным двигателем
+                    мощностью 211 л.с.
+                    и автоматической коробкой
+                    передач 7G-TRONIC.
+                    Задний привод и настройки подвески
+                    обеспечивают хорошую управляемость.
+                </p>
+
+            </details>
+
+            <details>
+
+                <summary>
+                    Комфорт водителя и защита пассажиров
+                </summary>
+
+                <p>
+                    Автомобиль оснащён системами
+                    ABS и ESP, подушками безопасности,
+                    а также системой предупреждения
+                    столкновений.
+                    Дополнительные функции
+                    зависят от комплектации.
+                </p>
+
+            </details>
+
+            <div class="rating">
+
+                <h3>Безопасность по Euro NCAP</h3>
+
+                <p>
+                    <strong>5 из 5 звёзд</strong>
+                </p>
+
+                <p class="stars">
+                    ★★★★★
+                </p>
+
+                <progress value="5" max="5">
+                    5 из 5
+                </progress>
+
+                <p>
+                    <small>
+                        Результат испытаний C-Класса W205
+                        в 2014 году.
+                    </small>
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- Mercedes-Benz E 200 -->
+
+        <section id="e200">
+
+            <h2>Mercedes-Benz E 200 W214</h2>
+
+            <div class="gallery">
+                <figure>
+                    <img src="Mercedes_E200_Exterior_2.png"
+                         alt="Mercedes-Benz E 200, внешний вид"
+                         title="Mercedes-Benz E 200">
+                    <figcaption>
+                        Внешний вид Mercedes-Benz E 200
+                    </figcaption>
+                </figure>
+
+                <figure>
+
+                    <img src="Mercedes_E200_Interior.jpg"
+                         alt="Салон Mercedes-Benz E 200"
+                         title="Салон Mercedes-Benz E 200">
+
+                    <figcaption>
+                        Салон Mercedes-Benz E 200
+                    </figcaption>
+
+                </figure>
+
+            </div>
+
+            <p>
+                <b>Mercedes-Benz E 200 W214</b> —
+                современный седан бизнес-класса,
+                в котором особое внимание уделено
+                удобству пассажиров,
+                качеству материалов
+                и цифровым технологиям.
+            </p>
+
+            <ul>
+                <li><b>Страна бренда:</b> Германия.</li>
+                <li><b>Производитель:</b> Mercedes-Benz.</li>
+                <li><b>Поколение:</b> W214.</li>
+                <li><b>Тип кузова:</b> седан.</li>
+                <li><b>Двигатель:</b> бензиновый, 2,0 л.</li>
+            </ul>
+
+            <aside>
+                <strong>Интересный факт:</strong>
+                в новом E-Классе используется
+                мультимедийная система MBUX.
+                Некоторые комплектации
+                оснащаются системой MBUX Superscreen
+                с дополнительным экраном
+                для переднего пассажира.
+            </aside>
+
+            <details>
+
+                <summary>
+                    Салон и цифровые технологии
+                </summary>
+
+                <p>
+                    E 200 отличается просторным
+                    салоном и современным
+                    мультимедийным оснащением.
+                    Для поколения W214
+                    предусмотрена система MBUX,
+                    а в отдельных комплектациях
+                    доступен дополнительный экран
+                    для переднего пассажира.
+                </p>
+
+            </details>
+
+            <details>
+
+                <summary>
+                    Интеллектуальные системы безопасности
+                </summary>
+
+                <p>
+                    E-Класс оснащается
+                    системой стабилизации,
+                    подушками безопасности
+                    и системой автоматического торможения.
+                    Дополнительные ассистенты
+                    помогают контролировать
+                    дорожную ситуацию.
+                </p>
+
+            </details>
+
+            <div class="rating">
+
+                <h3>Безопасность по Euro NCAP</h3>
+
+                <p>
+                    <strong>5 из 5 звёзд</strong>
+                </p>
+
+                <p class="stars">
+                    ★★★★★
+                </p>
+
+                <progress value="5" max="5">
+                    5 из 5
+                </progress>
+
+                <p>
+                    <small>
+                        Результат испытаний E-Класса
+                        в 2024 году.
+                    </small>
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- Mercedes-Benz GLC 300 -->
+
+        <section id="glc300">
+
+            <h2>Mercedes-Benz GLC 300 4MATIC</h2>
+
+            <div class="gallery">
+                <figure>
+                    <img src="Mercedes_GLC300_Exterior_2.png"
+                         alt="Mercedes-Benz GLC 300, внешний вид"
+                         title="Mercedes-Benz GLC 300">
+                    <figcaption>
+                        Внешний вид Mercedes-Benz GLC 300
+                    </figcaption>
+                </figure>
+
+                <figure>
+
+                    <img src="Mercedes_GLC300_Interior.jpg"
+                         alt="Салон Mercedes-Benz GLC 300"
+                         title="Салон Mercedes-Benz GLC 300">
+
+                    <figcaption>
+                        Салон Mercedes-Benz GLC 300
+                    </figcaption>
+
+                </figure>
+
+            </div>
+
+            <p>
+                <b>Mercedes-Benz GLC 300 4MATIC</b> —
+                премиальный кроссовер,
+                сочетающий просторный салон,
+                практичность и полный привод.
+                Автомобиль подходит
+                для семейных поездок
+                и путешествий.
+            </p>
+
+            <ul>
+                <li><b>Страна бренда:</b> Германия.</li>
+                <li><b>Производитель:</b> Mercedes-Benz.</li>
+                <li><b>Поколение:</b> X254.</li>
+                <li><b>Тип кузова:</b> кроссовер.</li>
+                <li><b>Привод:</b> полный 4MATIC.</li>
+            </ul>
+
+            <aside>
+                <strong>Интересный факт:</strong>
+                обозначение 4MATIC используется
+                Mercedes-Benz для фирменной системы
+                полного привода.
+                Она помогает улучшать сцепление
+                автомобиля с дорожным покрытием.
+            </aside>
+
+            <details>
+
+                <summary>
+                    Полный привод и ходовые возможности
+                </summary>
+
+                <p>
+                    Система 4MATIC распределяет
+                    тягу между колёсами автомобиля.
+                    Она помогает сохранять
+                    устойчивость на мокром
+                    и скользком дорожном покрытии.
+                    Увеличенный дорожный просвет
+                    делает GLC удобным
+                    на неровных дорогах.
+                </p>
+
+            </details>
+
+            <details>
+
+                <summary>
+                    Пространство салона и семейный комфорт
+                </summary>
+
+                <p>
+                    GLC сочетает высокую посадку,
+                    вместительный багажник
+                    и удобный доступ
+                    к пассажирским местам.
+                    Складывающиеся задние сиденья
+                    позволяют перевозить
+                    крупный багаж.
+                </p>
+
+            </details>
+
+            <div class="rating">
+
+                <h3>Безопасность по Euro NCAP</h3>
+
+                <p>
+                    <strong>5 из 5 звёзд</strong>
+                </p>
+
+                <p class="stars">
+                    ★★★★★
+                </p>
+
+                <progress value="5" max="5">
+                    5 из 5
+                </progress>
+
+                <p>
+                    <small>
+                        Результат испытаний GLC
+                        в 2022 году.
+                    </small>
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- Сравнительная таблица -->
+
+        <section id="comparison">
+
+            <h2>Сравнительная характеристика автомобилей</h2>
+
+            <div class="table-wrap">
+
+                <table>
+
+                    <caption>
+                        Технические характеристики Mercedes-Benz
+                    </caption>
+
+                    <colgroup>
+                        <col style="width: 28%;">
+                        <col style="width: 24%;">
+                        <col style="width: 24%;">
+                        <col style="width: 24%;">
+                    </colgroup>
+
+                    <thead>
+
+                        <tr>
+                            <th>Характеристика</th>
+                            <th>C 250 W205</th>
+                            <th>E 200 W214</th>
+                            <th>GLC 300 4MATIC</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        <tr>
+                            <th>1. Тип двигателя</th>
+                            <td>Бензиновый, 2,0 л, 211 л.с.</td>
+                            <td>Бензиновый, мягкий гибрид, 2,0 л</td>
+                            <td>Бензиновый, мягкий гибрид, 2,0 л</td>
+                        </tr>
+
+                        <tr>
+                            <th>2. Расход топлива</th>
+                            <td>Около 5,5–6,0 л/100 км</td>
+                            <td>Около 6,5 л/100 км</td>
+                            <td>Около 7,3 л/100 км</td>
+                        </tr>
+
+                        <tr>
+                            <th>3. Тип коробки передач</th>
+                            <td>Автоматическая 7G-TRONIC</td>
+                            <td>Автоматическая 9G-TRONIC</td>
+                            <td>Автоматическая 9G-TRONIC</td>
+                        </tr>
+
+                        <tr>
+                            <th>4. Количество передач</th>
+                            <td>7</td>
+                            <td>9</td>
+                            <td>9</td>
+                        </tr>
+
+                        <tr>
+                            <th>5. Габариты (Д × Ш × В)</th>
+                            <td>4686 × 1810 × 1442 мм</td>
+                            <td>4949 × 1904 × 1468 мм</td>
+                            <td>4716 × 1890 × 1640 мм</td>
+                        </tr>
+
+                        <tr>
+                            <th>6. Объём багажника</th>
+                            <td>480 л</td>
+                            <td>540 л</td>
+                            <td><mark>620 л</mark></td>
+                        </tr>
+
+                        <tr>
+                            <th>7. Активная и пассивная безопасность</th>
+                            <td>ABS, ESP, подушки безопасности</td>
+                            <td>ABS, ESP, подушки безопасности</td>
+                            <td>ABS, ESP, подушки безопасности</td>
+                        </tr>
+
+                        <tr>
+                            <th>8. Рейтинг Euro NCAP</th>
+                            <td><mark>5 звёзд</mark> (2014)</td>
+                            <td><mark>5 звёзд</mark> (2024)</td>
+                            <td><mark>5 звёзд</mark> (2022)</td>
+                        </tr>
+
+                        <tr>
+                            <th>9. Разгон до 100 км/ч</th>
+                            <td>6,6 с</td>
+                            <td>Около 7,5 с</td>
+                            <td><mark>Около 6,2 с</mark></td>
+                        </tr>
+
+                        <tr>
+                            <th>10. Максимальная скорость</th>
+                            <td><mark>250 км/ч</mark></td>
+                            <td>240 км/ч</td>
+                            <td>240 км/ч</td>
+                        </tr>
+
+                        <tr>
+                            <th>11. Начальная цена</th>
+
+                            <td>
+                                Около £32 000–35 000
+                                <br>
+                                <small>На момент продажи</small>
+                            </td>
+
+                            <td>
+                                £56 650
+                                <br>
+                                <small>Прайс-лист 2025 года</small>
+                            </td>
+
+                            <td>
+                                £56 495
+                                <br>
+                                <small>Прайс-лист 2025 года</small>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <th>12. Wi-Fi и Bluetooth</th>
+                            <td>Bluetooth, Wi-Fi при наличии оснащения</td>
+                            <td>Bluetooth, Wi-Fi при наличии оснащения</td>
+                            <td>Bluetooth, Wi-Fi при наличии оснащения</td>
+                        </tr>
+
+                        <tr>
+                            <th>13. Тормозная система</th>
+                            <td>Дисковые тормоза</td>
+                            <td>Дисковые тормоза</td>
+                            <td>Дисковые тормоза</td>
+                        </tr>
+
+                        <tr>
+                            <th>14. Предотвращение столкновений</th>
+                            <td>COLLISION PREVENTION ASSIST PLUS</td>
+                            <td>Active Brake Assist</td>
+                            <td>Active Brake Assist</td>
+                        </tr>
+
+                        <tr>
+                            <th>15. Гарантийный срок</th>
+                            <td>3 года</td>
+                            <td>3 года</td>
+                            <td>3 года</td>
+                        </tr>
+
+                    </tbody>
+
+                    <tfoot>
+
+                        <tr>
+                            <td colspan="4">
+                                Информация подготовлена
+                                в октябре 2026 года.
+                                Технические характеристики
+                                и условия продажи
+                                могут отличаться
+                                в зависимости от рынка,
+                                года выпуска и комплектации.
+                            </td>
+                        </tr>
+
+                    </tfoot>
+
+                </table>
+
+            </div>
+
+            <p>
+                <small>
+                    Примечание: стоимость автомобилей
+                    приведена по ориентировочным
+                    британским ценам соответствующих лет.
+                    Рейтинги Euro NCAP относятся
+                    к соответствующим поколениям моделей.
+                    Технические показатели могут отличаться
+                    в зависимости от комплектации
+                    и условий эксплуатации.
+                </small>
+            </p>
+
+        </section>
+
+        <!-- Особенности эксплуатации -->
+
+        <section id="mini">
+
+            <h2>Особенности эксплуатации автомобилей</h2>
+
+            <p class="center">
+                Сравнение моделей с учётом
+                повседневного использования,
+                комфорта и практичности.
+            </p>
+
+            <div class="table-wrap">
+
+                <table class="mini-table">
+
+                    <caption>
+                        Практическое сравнение моделей
+                    </caption>
+
+                    <colgroup>
+                        <col style="width: 28%;">
+                        <col style="width: 24%;">
+                        <col style="width: 24%;">
+                        <col style="width: 24%;">
+                    </colgroup>
+
+                    <thead>
+
+                        <tr>
+                            <th>Критерий</th>
+                            <th>C 250</th>
+                            <th>E 200</th>
+                            <th>GLC 300</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        <tr>
+                            <th>Городские поездки</th>
+                            <td>Очень удобен</td>
+                            <td>Удобен</td>
+                            <td>Удобен</td>
+                        </tr>
+
+                        <tr>
+                            <th>Дальние поездки</th>
+                            <td>Подходит</td>
+                            <td><mark>Особенно комфортен</mark></td>
+                            <td>Хорошо подходит</td>
+                        </tr>
+
+                        <tr>
+                            <th>Семейное использование</th>
+                            <td>Подходит</td>
+                            <td>Подходит</td>
+                            <td><mark>Наиболее практичен</mark></td>
+                        </tr>
+
+                        <tr>
+                            <th>Тип привода</th>
+                            <td>Задний</td>
+                            <td>Задний</td>
+                            <td>Полный 4MATIC</td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <p>
+                <small>
+                    Оценка удобства основана
+                    на типе кузова, габаритах,
+                    оснащении и назначении моделей.
+                    Она носит сравнительный характер.
+                </small>
+            </p>
+
+        </section>
+
+        <!-- Рецензия -->
+
+        <section id="review">
+
+            <h2>Рецензия на выбранные автомобили</h2>
+
+            <p>
+                Рассмотренные модели Mercedes-Benz
+                относятся к премиальному сегменту,
+                однако каждая из них ориентирована
+                на разные потребности покупателей.
+            </p>
+
+            <div class="review">
+
+                <h3>Mercedes-Benz C 250</h3>
+
+                <p>
+                    <b>Главное преимущество —
+                    универсальность.</b>
+                    C 250 подойдёт тем,
+                    кто предпочитает классический седан
+                    с комфортным салоном
+                    и хорошей управляемостью.
+                </p>
+
+                <p>
+                    Сильная сторона автомобиля —
+                    удобство повседневной эксплуатации.
+                    При этом пространство салона
+                    и багажника уступает
+                    более крупным моделям.
+                </p>
+
+            </div>
+
+            <div class="review">
+
+                <h3>Mercedes-Benz E 200</h3>
+
+                <p>
+                    <b>Главное преимущество —
+                    комфорт.</b>
+                    E 200 ориентирован
+                    на спокойные и удобные поездки.
+                    Он особенно интересен покупателям,
+                    которые ценят просторный салон,
+                    качество материалов и оснащение.
+                </p>
+
+                <p>
+                    Недостатком по сравнению
+                    с более компактными моделями
+                    могут быть большие габариты,
+                    особенно при парковке в городе.
+                </p>
+
+            </div>
+
+            <div class="review">
+
+                <h3>Mercedes-Benz GLC 300 4MATIC</h3>
+
+                <p>
+                    <b>Главное преимущество —
+                    практичность.</b>
+                    GLC сочетает просторный салон,
+                    вместительный багажник
+                    и полный привод.
+                </p>
+
+                <p>
+                    Автомобиль особенно хорошо
+                    подходит для семьи и путешествий.
+                    Однако кроссовер обычно
+                    расходует больше топлива,
+                    чем седан сопоставимой мощности.
+                </p>
+
+            </div>
+
+            <div class="recommendation">
+
+                <h3>Какую модель выбрать?</h3>
+
+                <ul>
+
+                    <li>
+                        <strong>C 250</strong> —
+                        для повседневных городских поездок.
+                    </li>
+
+                    <li>
+                        <strong>E 200</strong> —
+                        для тех, кому важнее всего комфорт.
+                    </li>
+
+                    <li>
+                        <strong>GLC 300 4MATIC</strong> —
+                        для семейного использования
+                        и путешествий.
+                    </li>
+
+                </ul>
+
+                <p>
+                    <b>Общая оценка:</b>
+                    универсально лучшей модели нет.
+                    Выбор зависит от условий эксплуатации,
+                    финансовых возможностей
+                    и личных предпочтений покупателя.
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- Источники -->
+
+        <section id="sources">
+
+            <h2>Источники информации</h2>
+
+            <ul>
+
+                <li>
+                    <a href="https://www.mercedes-benz.com/"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        Mercedes-Benz — официальный сайт
+                    </a>
+                </li>
+
+                <li>
+                    <a href="https://www.mercedes-benz.co.uk/passengercars.html"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        Mercedes-Benz — каталог автомобилей
+                    </a>
+                </li>
+
+                <li>
+                    <a href="https://www.euroncap.com/"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        Euro NCAP — результаты краш-тестов
+                    </a>
+                </li>
+
+            </ul>
+
+            <p class="center">
+
+                <a href="#top" class="back-top">
+                    ↑ Вернуться наверх
+                </a>
+
+            </p>
+
+        </section>
+
+    </main>
+
+    <!-- Подвал сайта -->
+
+    <footer>
+
+        <hr color="#D1E0D0">
+
+        <p>
+            <strong>Mercedes-Benz</strong>
+        </p>
+
+
+    </footer>
+
+</div>
+
+</body>
+</html>
